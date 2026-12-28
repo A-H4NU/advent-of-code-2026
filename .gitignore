@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Advent of Code puzzle inputs (do not publish)
+days/*/input.txt
+days/*/sample.txt
+
+# Build artifacts
+build/
+*.o
+*.d
+compile_commands.json
