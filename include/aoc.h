@@ -3,6 +3,7 @@
 
 #include <ctype.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +11,11 @@
 #ifndef DAY_DIR
 #define DAY_DIR "."
 #endif
+
+typedef int32_t i32;
+typedef int64_t i64;
+typedef uint32_t u32;
+typedef uint64_t u64;
 
 static inline char const *
 aoc_resolve_input_path (int argc, char **argv, char *buf, size_t buf_size) {
