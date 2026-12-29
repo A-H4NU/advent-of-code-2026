@@ -13,15 +13,15 @@ typedef enum { APPEND, MULT, DIV, REPLACE, OCT, BKSP } ButtonTag;
 typedef struct {
     ButtonTag tag;
     union {
-        uint32_t number;
+        u32 number;
         struct {
-            uint32_t from, to;
+            u32 from, to;
         } replace;
     } as;
 } Button;
 
 void
-push_button (uint32_t *curr_num, Button button) {
+push_button (u32 *curr_num, Button button) {
     switch (button.tag) {
     case APPEND: {
         if (*curr_num < 1000)
@@ -39,14 +39,14 @@ push_button (uint32_t *curr_num, Button button) {
         char buf[11];
         size_t len = sprintf (buf, "%u", *curr_num);
         for (size_t i = 0; i < len; ++i) {
-            if ((uint32_t)buf[i] == button.as.replace.from + 48)
+            if ((u32)buf[i] == button.as.replace.from + 48)
                 buf[i] = (char)(button.as.replace.to + 48);
         }
         assert (sscanf (buf, "%u", curr_num) == 1);
         break;
     }
     case OCT: {
-        uint32_t orig_num = *curr_num;
+        u32 orig_num = *curr_num;
         char buf[12];
         sprintf (buf, "%o", *curr_num);
         assert (sscanf (buf, "%u", curr_num) == 1);
@@ -107,16 +107,16 @@ get_buttons (char const *input, size_t len) {
     return a;
 }
 
-static uint64_t
-solve_common (Button const *const buttons, uint32_t const max_presses) {
+static u64
+solve_common (Button const *const buttons, u32 const max_presses) {
     size_t num_buttons = arrlenu (buttons);
 
     typedef struct {
-        uint32_t key;
+        u32 key;
     } entry;
     typedef struct {
-        uint32_t num;
-        uint32_t steps;
+        u32 num;
+        u32 steps;
     } pair;
     entry *hs = nullptr;
     pair *stack = nullptr;
@@ -139,7 +139,7 @@ solve_common (Button const *const buttons, uint32_t const max_presses) {
     }
 
     size_t hlen = hmlen (hs);
-    uint64_t res = 0;
+    u64 res = 0;
     for (size_t i = 0; i < hlen; ++i) {
         res += hs[i].key;
     }
